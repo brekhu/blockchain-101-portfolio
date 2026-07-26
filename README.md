@@ -1,57 +1,41 @@
-# Sample Hardhat 3 Project (`mocha` and `ethers`)
+# Blockchain 101 — Full Course Portfolio
 
-This project showcases a Hardhat 3 project using `mocha` for tests and the `ethers` library for Ethereum interactions.
+A collection of smart contracts and decentralized applications built while learning blockchain development, from basic tokens through oracles, decentralized storage, and enhanced DApps.
 
-To learn more about Hardhat 3, please visit the [Getting Started guide](https://hardhat.org/docs/getting-started#getting-started-with-hardhat-3). To share your feedback, join our [Hardhat 3](https://hardhat.org/hardhat3-telegram-group) Telegram group or [open an issue](https://github.com/NomicFoundation/hardhat/issues/new) in our GitHub issue tracker.
+**Stack:** Solidity · Hardhat 3 · Ethers.js v6 · Ganache · IPFS (Pinata)
 
-## Project Overview
+## Projects
 
-This example project includes:
+**Tokens & NFTs**
+- `MyToken.sol` — a standard ERC-20 token
+- `MyNFT.sol` — NFT minting with IPFS-hosted metadata
 
-- A simple Hardhat configuration file.
-- Foundry-compatible Solidity unit tests.
-- TypeScript integration tests using `mocha` and ethers.js
-- Examples demonstrating how to connect to different types of networks, including locally simulating OP mainnet.
+**DeFi**
+- `StakingPool.sol` — a simple token staking and reward system
 
-## Usage
+**Governance**
+- `DAOVoting.sol` — a proposal and voting system, later enhanced to link IPFS-hosted documents to each proposal via a stored CID
 
-### Running Tests
+**Security**
+- `VulnerableVault.sol` / `Attacker.sol` — a working reentrancy exploit
+- `SecureVault.sol` — the same contract, fixed against that exploit
 
-To run all the tests in the project, execute the following command:
+**Oracles**
+- `MockOracle.sol` / `DataConsumer.sol` — a simulated oracle pattern, where one contract holds trusted external data and a second contract reads it
 
-```shell
-npx hardhat test
+**Decentralized Storage**
+- `scripts/uploadToIPFS.ts` / `retrieveFromIPFS.ts` — uploading and retrieving files on IPFS by content hash (CID), independent of any single server
+
+## Running These Projects
+
+```bash
+npm install
+npx hardhat compile
+npx hardhat ignition deploy ignition/modules/<ModuleName>.ts --network ganache
 ```
 
-You can also selectively run the Solidity or `mocha` tests:
+Each contract has a matching Ignition deployment module under `ignition/modules/`, and most have an example interaction script under `scripts/`.
 
-```shell
-npx hardhat test solidity
-npx hardhat test mocha
-```
+## About This Repository
 
-### Make a deployment to Sepolia
-
-This project includes an example Ignition module to deploy the contract. You can deploy this module to a locally simulated chain or to Sepolia.
-
-To run the deployment to a local chain:
-
-```shell
-npx hardhat ignition deploy ignition/modules/Counter.ts
-```
-
-To run the deployment to Sepolia, you need an account with funds to send the transaction. The provided Hardhat configuration includes a Configuration Variable called `SEPOLIA_PRIVATE_KEY`, which you can use to set the private key of the account you want to use.
-
-You can set the `SEPOLIA_PRIVATE_KEY` variable using the `hardhat-keystore` plugin or by setting it as an environment variable.
-
-To set the `SEPOLIA_PRIVATE_KEY` config variable using `hardhat-keystore`:
-
-```shell
-npx hardhat keystore set SEPOLIA_PRIVATE_KEY
-```
-
-After setting the variable, you can run the deployment with the Sepolia network:
-
-```shell
-npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
-```
+This project was built as part of a hands-on Blockchain 101 course, progressing from fundamental Solidity concepts through DeFi, security auditing, oracles, and decentralized file storage.
